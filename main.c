@@ -150,10 +150,13 @@ char buffer[30];
     if (distance == 0)
     {
         OLED_WriteString("water till sensor");
-    }
-    else
+    }else if(distance>=13){
+			
+			OLED_WriteString("No water");
+    }else
     {
-        sprintf(buffer, "water level: %d cm", distance);
+			uint16_t c=13-distance;
+        sprintf(buffer, "water level: %d cm", c);
         OLED_WriteString(buffer);
     }
 		
